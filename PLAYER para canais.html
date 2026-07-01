@@ -1,45 +1,180 @@
-HTML
 <!DOCTYPE html>
-<html lang="es">
+<html lang="pt-br">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reproductor IPTV Live</title>
-    
-    <!-- Estilos oficiales de Video.js -->
-    <link href="https://vjs.zencdn.net/8.10.0/video-js.css" rel="stylesheet" />
-    
-    <style>
-        /* Contenedor responsivo para que el reproductor se adapte bien */
-        .video-container {
-            max-width: 800px;
-            margin: 20px auto;
-        }
-    </style>
+<meta charset="UTF-8">
+<title>IPTV PRO LIVE SYSTEM</title>
+
+<link href="https://vjs.zencdn.net/8.10.0/video-js.css" rel="stylesheet"/>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial;
+    background:#0d0d0d;
+    color:white;
+}
+
+header{
+    text-align:center;
+    padding:15px;
+    background:#111;
+    font-size:20px;
+    font-weight:bold;
+}
+
+#container{
+    display:flex;
+    gap:15px;
+    padding:15px;
+}
+
+#playerBox{
+    flex:2;
+    text-align:center;
+}
+
+#panel{
+    flex:1;
+    background:#1a1a1a;
+    padding:10px;
+    border-radius:10px;
+    height:500px;
+    overflow:auto;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    cursor:pointer;
+    background:#333;
+    color:white;
+    border:none;
+    border-radius:5px;
+}
+
+button:hover{
+    background:#555;
+}
+
+.user{
+    background:#222;
+    padding:8px;
+    margin-top:5px;
+    border-radius:6px;
+    font-size:13px;
+}
+</style>
 </head>
+
 <body>
 
-<div class="video-container">
-    <video
-        id="my-video"
-        class="video-js vjs-default-skin vjs-big-play-centered"
-        controls
-        preload="auto"
-        width="640"
-        height="360"
-        data-setup="{}">
-        
-        <!-- REEMPLAZA ESTE LINK POR TU ENLACE .M3U8 -->
-        <source src="https://iptv-org.github.io/iptv/countries/br.m3u8" type="application/x-mpegURL">
-        
-        <p class="vjs-no-js">
-            Para ver este video, por favor activa JavaScript o usa un navegador compatible.
-        </p>
-    </video>
+<header>📺 IPTV PRO SYSTEM - LIVE</header>
+
+<div id="container">
+
+<div id="playerBox">
+    <video id="player" class="video-js vjs-default-skin" controls width="700" height="400"></video>
+
+    <button onclick="setChannel(0)">📡 Canal 1</button>
+    <button onclick="setChannel(1)">📡 Canal 2</button>
+    <button onclick="setChannel(2)">📡 Canal 3</button>
 </div>
 
-<!-- Scripts oficiales de Video.js -->
+<div id="panel">
+    👥 ONLINE: <span id="count">0</span>
+    <hr>
+    <div id="users"></div>
+</div>
+
+</div>
+
+<!-- VIDEO JS -->
 <script src="https://vjs.zencdn.net/8.10.0/video.min.js"></script>
+
+<!-- FIREBASE -->
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+
+<script>
+/* 🔥 SEU FIREBASE (DO SEU PRINT) */
+const firebaseConfig = {
+  apiKey: "COLE_AQUI",
+  authDomain: "COLE_AQUI",
+  databaseURL: "COLE_AQUI",
+  projectId: "COLE_AQUI",
+  appId: "COLE_AQUI"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const db = firebase.database();
+const auth = firebase.auth();
+
+const channels = [
+  "https://iptv-org.github.io/iptv/countries/br.m3u8",
+  "COLE_LINK_CANAL_2",
+  "COLE_LINK_CANAL_3"
+];
+
+let player = videojs('player');
+let uid;
+let ref;
+
+/* LOGIN ANONIMO */
+auth.signInAnonymously().then(() => {
+
+    uid = auth.currentUser.uid;
+
+    let name = prompt("Digite seu nome:");
+    if(!name) name = "Visitante";
+
+    ref = db.ref("presence/" + uid);
+
+    ref.set({
+        name: name,
+        channel: "Canal 1",
+        online: true,
+        time: Date.now()
+    });
+
+    ref.onDisconnect().remove();
+});
+
+/* TROCAR CANAL */
+function setChannel(i){
+    player.src({ type: "application/x-mpegURL", src: channels[i] });
+    player.play();
+
+    if(ref){
+        ref.update({
+            channel: "Canal " + (i+1),
+            time: Date.now()
+        });
+    }
+}
+
+/* LISTA ONLINE */
+db.ref("presence").on("value", snap => {
+    let data = snap.val();
+    let count = 0;
+    let html = "";
+
+    for(let id in data){
+        count++;
+
+        html += `
+        <div class="user">
+            👤 ${data[id].name}<br>
+            📺 ${data[id].channel}
+        </div>`;
+    }
+
+    document.getElementById("users").innerHTML = html;
+    document.getElementById("count").innerText = count;
+});
+</script>
 
 </body>
 </html>
