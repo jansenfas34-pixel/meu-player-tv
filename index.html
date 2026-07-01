@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,424 +9,344 @@
 
   <style>
     :root{
-      --bg:#050608;
-      --bg2:#090d13;
-      --card:#0d1118cc;
-      --card2:#111722;
-      --border:#202938;
+      --bg:#030507;
+      --panel:#0b1017;
+      --panel2:#111821;
+      --line:rgba(255,255,255,.09);
       --text:#f5f7fb;
-      --muted:#9aa4b2;
-      --red:#ff1f36;
+      --muted:#a6b0bf;
+      --red:#ff1736;
       --green:#00e676;
       --blue:#1677ff;
-      --yellow:#ffd43b;
-      --shadow:0 20px 60px rgba(0,0,0,.45);
+      --yellow:#ffca28;
+      --shadow:0 22px 80px rgba(0,0,0,.55);
       --radius:18px;
     }
 
-    *{ box-sizing:border-box; }
+    *{box-sizing:border-box}
 
     body{
       margin:0;
       min-height:100vh;
-      background:
-        radial-gradient(circle at 20% 0%, rgba(255,31,54,.13), transparent 28%),
-        radial-gradient(circle at 90% 20%, rgba(0,230,118,.10), transparent 25%),
-        linear-gradient(180deg, #050608 0%, #07090d 55%, #040507 100%);
-      color:var(--text);
       font-family:Arial, Helvetica, sans-serif;
-      overflow-x:hidden;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 15% 0%, rgba(255,23,54,.18), transparent 28%),
+        radial-gradient(circle at 100% 20%, rgba(0,230,118,.10), transparent 24%),
+        radial-gradient(circle at 55% 100%, rgba(22,119,255,.10), transparent 28%),
+        var(--bg);
     }
 
-    a{ color:inherit; text-decoration:none; }
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      background:linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,.02) 1px, transparent 1px);
+      background-size:48px 48px;
+      pointer-events:none;
+      opacity:.45;
+    }
 
     .topbar{
-      height:82px;
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      padding:0 34px;
-      border-bottom:1px solid rgba(255,255,255,.08);
-      background:rgba(4,5,8,.82);
-      backdrop-filter:blur(14px);
       position:sticky;
       top:0;
       z-index:20;
+      height:78px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+      padding:0 32px;
+      background:rgba(3,5,7,.82);
+      backdrop-filter:blur(16px);
+      border-bottom:1px solid var(--line);
     }
 
     .brand{
       display:flex;
       align-items:center;
-      gap:13px;
-      font-size:25px;
+      gap:12px;
+      font-size:24px;
       font-weight:900;
-      letter-spacing:.2px;
+      letter-spacing:.4px;
+      white-space:nowrap;
     }
 
-    .brand-icon{
+    .logo{
       width:38px;
       height:32px;
-      border:2px solid #fff;
-      border-radius:7px;
+      border-radius:9px;
       display:grid;
       place-items:center;
-      box-shadow:0 0 15px rgba(255,31,54,.55), inset 0 0 12px rgba(22,119,255,.35);
-      position:relative;
+      background:linear-gradient(135deg, #ff1744, #1677ff 45%, #00e676);
+      box-shadow:0 0 22px rgba(255,23,54,.35);
     }
 
-    .brand-icon:before{
-      content:"";
-      position:absolute;
-      width:18px;
-      height:3px;
-      background:#fff;
-      top:-7px;
-      transform:rotate(-18deg);
-      opacity:.85;
-    }
-
-    .live-text{ color:var(--red); text-shadow:0 0 18px rgba(255,31,54,.8); }
+    .brand .live{color:var(--red); text-shadow:0 0 16px rgba(255,23,54,.7)}
 
     .nav{
       display:flex;
-      gap:16px;
       align-items:center;
+      gap:12px;
     }
 
     .nav button,
     .online-pill,
-    .theme-dot{
-      border:none;
-      color:#fff;
-      background:rgba(255,255,255,.06);
-      border:1px solid rgba(255,255,255,.08);
-      border-radius:12px;
+    .theme-btn{
+      border:1px solid var(--line);
+      color:var(--text);
+      background:rgba(255,255,255,.045);
+      border-radius:14px;
       padding:12px 18px;
       font-weight:800;
       cursor:pointer;
+      transition:.2s ease;
     }
 
-    .nav button.active{
-      background:linear-gradient(135deg, rgba(255,31,54,.30), rgba(255,31,54,.08));
-      border-color:var(--red);
-      box-shadow:0 0 18px rgba(255,31,54,.40);
+    .nav button.active,
+    .nav button:hover{
+      background:linear-gradient(180deg, rgba(255,23,54,.45), rgba(255,23,54,.17));
+      border-color:rgba(255,23,54,.9);
+      box-shadow:0 0 20px rgba(255,23,54,.35);
     }
+
+    .right-actions{display:flex;align-items:center;gap:12px}
 
     .online-pill{
-      background:rgba(0,230,118,.08);
-      border-color:rgba(0,230,118,.22);
-      color:#fff;
       display:flex;
-      gap:8px;
       align-items:center;
+      gap:8px;
+      background:rgba(0,230,118,.09);
+      border-color:rgba(0,230,118,.18);
     }
 
-    .theme-dot{ padding:12px 14px; }
+    .online-pill strong{font-size:18px}
+    .green{color:var(--green)}
 
-    .page{
-      max-width:1500px;
-      margin:0 auto;
-      padding:26px 24px 20px;
+    .wrap{
+      width:min(1480px, calc(100% - 36px));
+      margin:28px auto 20px;
       display:grid;
-      grid-template-columns:minmax(0, 1fr) 430px;
+      grid-template-columns:minmax(0, 1fr) 420px;
       gap:24px;
+      position:relative;
+      z-index:1;
     }
 
     .card{
-      background:linear-gradient(180deg, rgba(17,23,34,.82), rgba(9,13,19,.88));
-      border:1px solid rgba(255,255,255,.09);
+      background:linear-gradient(180deg, rgba(17,24,33,.86), rgba(6,10,15,.82));
+      border:1px solid var(--line);
       border-radius:var(--radius);
       box-shadow:var(--shadow);
+      overflow:hidden;
     }
-
-    .watch-card{ padding:16px; }
 
     .section-title{
       display:flex;
       align-items:center;
       gap:10px;
-      color:var(--red);
+      padding:18px 20px 12px;
       font-weight:900;
       text-transform:uppercase;
-      letter-spacing:.3px;
-      margin:0 0 16px;
+      letter-spacing:.4px;
     }
 
-    .section-title.white{ color:#fff; }
-    .section-title.green{ color:#fff; }
+    .section-title.red{color:var(--red)}
+    .section-title.green{color:var(--green)}
+    .section-title.blue{color:var(--blue)}
 
-    .title-line{
-      width:150px;
-      height:3px;
-      border-radius:99px;
-      background:linear-gradient(90deg, var(--red), transparent);
-      margin-top:10px;
+    .section-title::after{
+      content:"";
+      height:2px;
+      flex:1;
+      background:linear-gradient(90deg, currentColor, transparent);
+      opacity:.8;
     }
 
-    .player-shell{
-      position:relative;
-      border-radius:16px;
-      overflow:hidden;
-      background:#000;
-      border:1px solid rgba(255,255,255,.10);
-      box-shadow:inset 0 0 0 1px rgba(255,255,255,.03), 0 16px 45px rgba(0,0,0,.45);
-    }
+    .player-shell{padding:0 18px 18px}
 
     .video-js{
       width:100% !important;
       height:auto !important;
       aspect-ratio:16/9;
+      border-radius:16px;
+      overflow:hidden;
       background:#000;
+      box-shadow:inset 0 0 0 1px rgba(255,255,255,.08), 0 18px 60px rgba(0,0,0,.55);
     }
 
-    .vjs-poster img{ object-fit:cover; }
+    .vjs-poster img{object-fit:cover}
 
-    .live-badge{
-      position:absolute;
-      top:18px;
-      right:18px;
-      z-index:5;
-      background:linear-gradient(135deg, var(--red), #ff5062);
-      color:white;
-      border-radius:10px;
-      padding:9px 13px;
-      font-weight:900;
-      box-shadow:0 0 20px rgba(255,31,54,.65);
-      pointer-events:none;
-    }
-
-    .now-info{
+    .player-meta{
       display:flex;
       align-items:center;
       justify-content:space-between;
-      gap:16px;
+      gap:14px;
       margin-top:14px;
       padding:14px 16px;
-      background:rgba(255,255,255,.045);
-      border:1px solid rgba(255,255,255,.08);
       border-radius:14px;
+      background:rgba(255,255,255,.04);
+      border:1px solid var(--line);
     }
 
-    .now-info strong{ font-size:18px; }
-    .now-info span{ color:var(--muted); font-size:14px; }
+    .now-title{font-size:19px;font-weight:900}
+    .now-desc{font-size:13px;color:var(--muted);margin-top:3px}
 
-    .channels-card{ margin-top:20px; padding:18px; }
+    .badge-live{
+      background:linear-gradient(90deg, #ff1736, #c40023);
+      border-radius:10px;
+      padding:8px 12px;
+      font-weight:900;
+      box-shadow:0 0 18px rgba(255,23,54,.4);
+      white-space:nowrap;
+    }
 
-    .channel-list{ display:grid; gap:13px; }
+    .channels-card{margin-top:18px;padding-bottom:14px}
 
-    .channel{
-      position:relative;
+    .channel-list{display:grid;gap:12px;padding:0 18px 18px}
+
+    .channel-item{
       display:grid;
-      grid-template-columns:88px 140px 1fr 74px 36px;
-      gap:18px;
+      grid-template-columns:82px 150px minmax(0,1fr) 84px 36px;
       align-items:center;
+      gap:18px;
       min-height:92px;
-      background:linear-gradient(90deg, rgba(255,255,255,.045), rgba(255,255,255,.02));
-      border:1px solid rgba(255,255,255,.08);
-      border-radius:15px;
-      padding:13px 16px;
+      padding:14px 16px;
+      border:1px solid var(--line);
+      border-radius:16px;
+      background:linear-gradient(90deg, rgba(255,255,255,.055), rgba(255,255,255,.02));
       cursor:pointer;
-      overflow:hidden;
       transition:.2s ease;
+      position:relative;
+      overflow:hidden;
     }
 
-    .channel:before{
+    .channel-item::before{
       content:"";
       position:absolute;
-      left:0;
-      top:0;
+      left:0;top:0;bottom:0;
       width:5px;
-      height:100%;
-      background:var(--channel-color);
-      box-shadow:0 0 18px var(--channel-color);
+      background:var(--accent, var(--red));
+      box-shadow:0 0 24px var(--accent, var(--red));
     }
 
-    .channel:hover,
-    .channel.active{
-      transform:translateY(-1px);
-      border-color:var(--channel-color);
-      box-shadow:0 0 24px color-mix(in srgb, var(--channel-color) 38%, transparent);
-      background:linear-gradient(90deg, color-mix(in srgb, var(--channel-color) 13%, transparent), rgba(255,255,255,.03));
+    .channel-item:hover,
+    .channel-item.active{
+      transform:translateY(-2px);
+      border-color:color-mix(in srgb, var(--accent, var(--red)) 75%, transparent);
+      box-shadow:0 0 32px color-mix(in srgb, var(--accent, var(--red)) 28%, transparent);
+      background:linear-gradient(90deg, color-mix(in srgb, var(--accent, var(--red)) 14%, transparent), rgba(255,255,255,.025));
     }
 
-    .channel-num{
-      width:70px;
-      height:58px;
-      display:grid;
-      place-items:center;
-      border-radius:12px;
-      border:1px solid var(--channel-color);
-      color:var(--channel-color);
-      font-size:33px;
-      font-weight:950;
-      background:rgba(0,0,0,.18);
+    .num{
+      width:66px;height:66px;
+      display:grid;place-items:center;
+      border-radius:14px;
+      border:1px solid color-mix(in srgb, var(--accent, var(--red)) 70%, transparent);
+      color:var(--accent, var(--red));
+      font-size:34px;
+      font-weight:900;
+      background:rgba(0,0,0,.25);
     }
 
-    .channel-logo{
+    .ch-logo{
       display:inline-flex;
       align-items:center;
       justify-content:center;
-      min-width:105px;
-      max-width:125px;
-      height:33px;
-      border-radius:5px;
-      background:var(--channel-color);
-      color:white;
-      font-size:18px;
-      font-weight:950;
-      letter-spacing:2px;
-      padding:0 10px;
-      text-shadow:0 1px 2px rgba(0,0,0,.3);
-    }
-
-    .channel-meta h3{
-      margin:0 0 7px;
-      font-size:20px;
-    }
-
-    .small-live{
-      display:inline-flex;
-      background:rgba(255,31,54,.18);
-      border:1px solid rgba(255,31,54,.55);
-      color:#ffb8c0;
-      border-radius:6px;
-      padding:4px 8px;
-      font-size:12px;
+      min-width:120px;
+      height:30px;
+      padding:0 12px;
+      border-radius:7px;
       font-weight:900;
-      margin-right:8px;
+      letter-spacing:2px;
+      background:var(--accent, var(--red));
+      color:#fff;
+      text-shadow:0 1px 0 rgba(0,0,0,.2);
     }
 
-    .channel-meta p{ margin:0; color:var(--muted); font-size:14px; }
+    .ch-name{font-size:20px;font-weight:900}
+    .ch-desc{font-size:13px;color:var(--muted);margin-top:5px}
+    .tiny-live{color:#fff;background:rgba(255,23,54,.8);padding:4px 7px;border-radius:7px;font-size:12px;font-weight:900;margin-right:6px}
 
     .play-btn{
-      width:58px;
-      height:46px;
-      border-radius:13px;
-      border:1px solid var(--channel-color);
-      background:rgba(0,0,0,.18);
+      width:62px;height:42px;
+      border-radius:14px;
+      border:1px solid var(--accent, var(--red));
       color:#fff;
-      display:grid;
-      place-items:center;
-      font-size:21px;
-      justify-self:end;
+      background:color-mix(in srgb, var(--accent, var(--red)) 16%, transparent);
+      display:grid;place-items:center;
+      font-size:18px;
+      box-shadow:0 0 18px color-mix(in srgb, var(--accent, var(--red)) 25%, transparent);
     }
 
-    .bars{
-      display:flex;
-      gap:3px;
-      align-items:end;
-      height:26px;
-      opacity:.8;
-    }
-
-    .bars i{
-      display:block;
-      width:4px;
-      background:var(--channel-color);
-      border-radius:99px;
-      animation:pulse 1s infinite ease-in-out;
-    }
-
-    .bars i:nth-child(1){ height:9px; animation-delay:.1s; }
-    .bars i:nth-child(2){ height:18px; animation-delay:.2s; }
-    .bars i:nth-child(3){ height:12px; animation-delay:.3s; }
-
-    @keyframes pulse{ 0%,100%{opacity:.35} 50%{opacity:1} }
+    .bars{color:var(--muted);font-size:22px}
 
     .tip{
-      margin-top:17px;
-      padding:15px 18px;
-      border-radius:14px;
-      color:#c8d1df;
-      background:rgba(22,119,255,.07);
-      border:1px solid rgba(22,119,255,.12);
+      margin-top:14px;
+      padding:18px 20px;
+      color:var(--muted);
+      border:1px solid var(--line);
+      border-radius:16px;
+      background:rgba(255,255,255,.035);
     }
 
-    .sidebar{ display:grid; gap:20px; align-content:start; }
-    .side-card{ padding:20px; min-height:120px; }
+    .tip strong{color:var(--blue)}
 
-    .online-header{
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      gap:12px;
-      margin-bottom:14px;
-    }
+    .sidebar{display:grid;gap:20px;align-content:start}
 
-    .online-list{ display:grid; gap:8px; max-height:545px; overflow:auto; padding-right:3px; }
-    .online-list::-webkit-scrollbar{ width:6px; }
-    .online-list::-webkit-scrollbar-thumb{ background:#263246; border-radius:99px; }
+    .online-card{min-height:520px}
+    .users{padding:0 18px 18px;display:grid;gap:10px;max-height:440px;overflow:auto}
 
     .user-row{
       display:grid;
-      grid-template-columns:48px 1fr auto;
-      gap:14px;
+      grid-template-columns:48px minmax(0,1fr) auto;
+      gap:12px;
       align-items:center;
-      padding:12px 4px 12px 0;
+      padding:12px 0;
       border-bottom:1px solid rgba(255,255,255,.07);
     }
 
     .avatar{
-      width:45px;
-      height:45px;
+      width:46px;height:46px;
       border-radius:50%;
-      display:grid;
-      place-items:center;
-      font-weight:950;
-      color:#fff;
-      background:linear-gradient(135deg, #00c853, #00e676);
-      box-shadow:0 0 18px rgba(0,230,118,.25);
+      display:grid;place-items:center;
+      background:linear-gradient(135deg, #00e676, #1677ff);
+      font-size:18px;
+      font-weight:900;
     }
 
-    .user-name{ font-weight:900; margin-bottom:4px; }
-    .user-channel{ font-size:13px; color:var(--muted); }
-    .user-channel b{ color:#ff5b6c; }
-    .dot{ width:8px; height:8px; border-radius:50%; background:var(--green); box-shadow:0 0 10px var(--green); display:inline-block; margin-right:5px; }
-    .online-label{ color:var(--green); font-size:13px; }
+    .user-name{font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .user-channel{font-size:12px;color:var(--muted);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .user-channel strong{color:var(--red)}
+    .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
 
-    .empty{
-      color:var(--muted);
-      padding:18px;
-      border:1px dashed rgba(255,255,255,.14);
-      border-radius:14px;
-      text-align:center;
-    }
-
-    .stats-grid{
-      display:grid;
-      grid-template-columns:repeat(3, 1fr);
-      gap:12px;
-      margin-top:18px;
-    }
+    .stats-grid{padding:0 18px 18px;display:grid;grid-template-columns:repeat(3, 1fr);gap:12px}
 
     .stat{
       min-height:112px;
       display:grid;
       place-items:center;
       text-align:center;
-      border:1px solid rgba(255,255,255,.09);
-      border-radius:14px;
+      border:1px solid var(--line);
+      border-radius:16px;
       background:rgba(255,255,255,.035);
-      padding:12px 8px;
     }
+    .stat .icon{font-size:25px;margin-bottom:4px}
+    .stat strong{font-size:30px}
+    .stat span{font-size:12px;color:var(--muted)}
 
-    .stat-icon{ font-size:24px; margin-bottom:4px; }
-    .stat strong{ font-size:29px; line-height:1; }
-    .stat span{ color:var(--muted); font-size:13px; margin-top:5px; }
-
-    .footer{
-      max-width:1500px;
-      margin:0 auto;
-      padding:23px 24px 35px;
-      color:#98a2b3;
-      border-top:1px solid rgba(255,255,255,.07);
+    footer{
+      width:min(1480px, calc(100% - 36px));
+      margin:0 auto 24px;
+      position:relative;
+      z-index:1;
+      color:var(--muted);
       display:flex;
       justify-content:space-between;
-      gap:20px;
-      flex-wrap:wrap;
+      gap:16px;
+      padding:18px 0;
+      border-top:1px solid var(--line);
     }
-
-    .footer b{ color:#dbe4f0; }
 
     .modal{
       position:fixed;
@@ -434,182 +354,159 @@
       z-index:100;
       display:grid;
       place-items:center;
-      background:rgba(0,0,0,.78);
-      backdrop-filter:blur(10px);
+      background:rgba(0,0,0,.72);
+      backdrop-filter:blur(9px);
       padding:20px;
     }
 
-    .modal-box{
-      width:min(460px, 100%);
-      padding:24px;
-      border-radius:20px;
-      border:1px solid rgba(255,255,255,.12);
-      background:linear-gradient(180deg, #111722, #070b10);
-      box-shadow:var(--shadow);
+    .modal.hidden{display:none}
+
+    .login-box{
+      width:min(470px, 100%);
+      border:1px solid var(--line);
+      border-radius:22px;
+      background:linear-gradient(180deg, #111821, #080c12);
+      box-shadow:0 30px 120px rgba(0,0,0,.7), 0 0 35px rgba(255,23,54,.16);
+      padding:26px;
     }
 
-    .modal-box h2{ margin:0 0 8px; }
-    .modal-box p{ margin:0 0 18px; color:var(--muted); }
-    .modal-box input{
+    .login-box h2{margin:0 0 8px;font-size:28px}
+    .login-box p{margin:0 0 18px;color:var(--muted);line-height:1.35}
+
+    input{
       width:100%;
-      padding:15px;
-      border-radius:12px;
-      border:1px solid rgba(255,255,255,.13);
-      background:#050608;
+      height:54px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background:#05070a;
       color:#fff;
-      outline:none;
+      padding:0 16px;
       font-size:16px;
+      font-weight:800;
+      outline:none;
     }
-    .modal-box button{
+
+    .enter{
       width:100%;
-      margin-top:12px;
-      padding:14px;
-      border:none;
-      border-radius:12px;
-      background:linear-gradient(135deg, var(--red), #cc1023);
+      height:54px;
+      border:0;
+      border-radius:14px;
+      margin-top:14px;
       color:#fff;
+      background:linear-gradient(90deg, #ff1736, #d70b28);
       font-weight:900;
       cursor:pointer;
-      box-shadow:0 0 18px rgba(255,31,54,.35);
+      box-shadow:0 0 26px rgba(255,23,54,.38);
     }
 
-    .error-box{
+    .error{
       display:none;
-      margin:14px 0 0;
-      padding:12px;
+      margin-top:14px;
+      padding:12px 14px;
       border-radius:12px;
-      color:#ffd1d6;
-      background:rgba(255,31,54,.13);
-      border:1px solid rgba(255,31,54,.28);
-      font-size:14px;
+      border:1px solid rgba(255,23,54,.45);
+      background:rgba(255,23,54,.16);
+      color:#ffd5db;
+      font-weight:700;
+      line-height:1.35;
     }
 
-    @media (max-width:1120px){
-      .page{ grid-template-columns:1fr; }
-      .sidebar{ grid-template-columns:1fr 1fr; }
-      .online-list{ max-height:360px; }
+    .error.show{display:block}
+
+    @media (max-width:1100px){
+      .wrap{grid-template-columns:1fr}
+      .online-card{min-height:auto}
+      .users{max-height:300px}
+      .nav{display:none}
     }
 
-    @media (max-width:760px){
-      .topbar{ height:auto; flex-direction:column; align-items:flex-start; padding:18px; gap:14px; }
-      .nav{ width:100%; overflow:auto; padding-bottom:4px; }
-      .page{ padding:18px 12px; }
-      .sidebar{ grid-template-columns:1fr; }
-      .channel{ grid-template-columns:62px 1fr 52px; gap:12px; }
-      .channel-logo{ display:none; }
-      .bars{ display:none; }
-      .channel-num{ width:52px; height:48px; font-size:25px; }
-      .play-btn{ width:48px; height:40px; }
-      .stats-grid{ grid-template-columns:1fr; }
-      .footer{ padding:20px 14px 28px; }
+    @media (max-width:720px){
+      .topbar{height:auto;padding:16px;align-items:flex-start;flex-direction:column}
+      .right-actions{width:100%;justify-content:space-between}
+      .wrap{width:calc(100% - 24px);margin-top:18px}
+      .brand{font-size:20px}
+      .channel-item{grid-template-columns:64px 1fr 58px;gap:12px}
+      .ch-logo{display:none}
+      .bars{display:none}
+      .num{width:54px;height:54px;font-size:26px}
+      .ch-name{font-size:16px}
+      footer{width:calc(100% - 24px);flex-direction:column;font-size:13px}
     }
   </style>
 </head>
 <body>
-
   <header class="topbar">
     <div class="brand">
-      <div class="brand-icon">📺</div>
-      <div>IPTV PRO SYSTEM <span class="live-text">LIVE</span></div>
+      <div class="logo">📺</div>
+      <div>IPTV PRO SYSTEM <span class="live">LIVE</span></div>
     </div>
 
     <nav class="nav">
       <button class="active">⌂ INÍCIO</button>
-      <button onclick="document.getElementById('canais').scrollIntoView({behavior:'smooth'})">▭ CANAIS</button>
+      <button onclick="document.getElementById('channels').scrollIntoView({behavior:'smooth'})">▭ CANAIS</button>
       <button>▣ GUIA TV</button>
       <button>ⓘ SOBRE</button>
     </nav>
 
-    <div style="display:flex;gap:12px;align-items:center;">
-      <div class="online-pill">👥 ONLINE: <span id="topCount">0</span></div>
-      <button class="theme-dot" title="Tema">⚙️</button>
+    <div class="right-actions">
+      <div class="online-pill">👥 ONLINE: <strong id="topCount">0</strong></div>
+      <button class="theme-btn" title="Tema">☀</button>
     </div>
   </header>
 
-  <main class="page">
+  <main class="wrap">
     <section>
-      <div class="card watch-card">
-        <h2 class="section-title">▶ ASSISTINDO AGORA</h2>
-
+      <div class="card">
+        <div class="section-title red">▶ ASSISTINDO AGORA</div>
         <div class="player-shell">
-          <video
-            id="player"
-            class="video-js vjs-default-skin vjs-big-play-centered"
-            controls
-            preload="auto"
-            playsinline>
-          </video>
-          <div class="live-badge">AO VIVO</div>
-        </div>
-
-        <div class="now-info">
-          <div>
-            <strong id="nowTitle">Canal 1 - Sportv</strong><br>
-            <span id="nowDesc">Eventos esportivos ao vivo 24h</span>
+          <video id="player" class="video-js vjs-default-skin vjs-big-play-centered" controls preload="auto" playsinline></video>
+          <div class="player-meta">
+            <div>
+              <div class="now-title" id="nowTitle">Canal 1 - Sportv</div>
+              <div class="now-desc" id="nowDesc">Eventos esportivos ao vivo 24h</div>
+            </div>
+            <div class="badge-live">AO VIVO</div>
           </div>
-          <span id="statusText">Clique em play para assistir</span>
         </div>
       </div>
 
-      <div class="card channels-card" id="canais">
-        <h2 class="section-title white">▭ CANAIS DISPONÍVEIS</h2>
+      <div class="card channels-card" id="channels">
+        <div class="section-title red">▭ CANAIS DISPONÍVEIS</div>
         <div class="channel-list" id="channelList"></div>
-        <div class="tip">ⓘ <b>Dica:</b> Clique em um canal para começar a assistir. Troque os links .m3u8 no código.</div>
       </div>
+
+      <div class="tip"><strong>ⓘ Dica:</strong> Clique em um canal para começar a assistir. O painel da direita mostra quem está online e em qual canal.</div>
     </section>
 
     <aside class="sidebar">
-      <div class="card side-card">
-        <div class="online-header">
-          <div>
-            <h2 class="section-title green" style="margin-bottom:0;">👥 USUÁRIOS ONLINE</h2>
-            <div class="title-line"></div>
-          </div>
-          <strong><span id="count">0</span></strong>
-        </div>
-        <div class="online-list" id="users">
-          <div class="empty">Entrando no sistema...</div>
-        </div>
+      <div class="card online-card">
+        <div class="section-title green">👥 USUÁRIOS ONLINE</div>
+        <div class="users" id="users"></div>
       </div>
 
-      <div class="card side-card">
-        <h2 class="section-title white" style="margin-bottom:0;">▥ ESTATÍSTICAS</h2>
-        <div class="title-line" style="background:linear-gradient(90deg, var(--blue), transparent);"></div>
+      <div class="card">
+        <div class="section-title blue">↯ ESTATÍSTICAS</div>
         <div class="stats-grid">
-          <div class="stat">
-            <div class="stat-icon" style="color:var(--green);">👥</div>
-            <strong id="statsOnline">0</strong>
-            <span>Online agora</span>
-          </div>
-          <div class="stat">
-            <div class="stat-icon" style="color:var(--red);">📺</div>
-            <strong>3</strong>
-            <span>Canais ao vivo</span>
-          </div>
-          <div class="stat">
-            <div class="stat-icon" style="color:var(--yellow);">🕒</div>
-            <strong>24/7</strong>
-            <span>Transmissão</span>
-          </div>
+          <div class="stat"><div><div class="icon green">👥</div><strong id="statOnline">0</strong><br><span>Online agora</span></div></div>
+          <div class="stat"><div><div class="icon" style="color:var(--red)">📺</div><strong>3</strong><br><span>Canais ao vivo</span></div></div>
+          <div class="stat"><div><div class="icon" style="color:var(--yellow)">⏱</div><strong>24/7</strong><br><span>Transmissão</span></div></div>
         </div>
       </div>
     </aside>
   </main>
 
-  <footer class="footer">
-    <div>© 2026 <b>IPTV PRO SYSTEM</b> - Todos os direitos reservados</div>
-    <div>🛡️ Sistema seguro</div>
-    <div>⚡ Transmissão estável</div>
-    <div>🌐 Acesso livre</div>
+  <footer>
+    <div>© 2026 IPTV PRO SYSTEM - Todos os direitos reservados</div>
+    <div>🛡 Sistema seguro &nbsp;&nbsp; ⚡ Transmissão estável &nbsp;&nbsp; 🌐 Acesso livre</div>
   </footer>
 
-  <div class="modal" id="nameModal">
-    <div class="modal-box">
+  <div class="modal" id="loginModal">
+    <div class="login-box">
       <h2>Entrar no IPTV PRO</h2>
       <p>Digite um nome ou apelido para aparecer na lista de usuários online.</p>
-      <input id="nameInput" maxlength="24" placeholder="Ex: Asher" />
-      <button id="enterBtn">ENTRAR AGORA</button>
-      <div class="error-box" id="errorBox"></div>
+      <input id="nameInput" maxlength="22" placeholder="Seu nome" autocomplete="off" />
+      <button class="enter" id="enterBtn">ENTRAR AGORA</button>
+      <div class="error" id="errorBox"></div>
     </div>
   </div>
 
@@ -619,270 +516,196 @@
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
 
   <script>
-    /* =========================================================
-       1) COLE AQUI A CONFIGURAÇÃO DO SEU FIREBASE
-       Firebase > Configurações do projeto > Seus apps > SDK
-       ========================================================= */
     const firebaseConfig = {
-      apiKey: "COLE_SUA_API_KEY",
+      apiKey: "AIzaSyBK8jaMM0d2-i_r-8PHbj19H8ZEU_LwdCQ",
       authDomain: "site-monitor-92756.firebaseapp.com",
       databaseURL: "https://site-monitor-92756-default-rtdb.firebaseio.com",
       projectId: "site-monitor-92756",
-      storageBucket: "site-monitor-92756.appspot.com",
-      messagingSenderId: "COLE_SEU_MESSAGING_SENDER_ID",
-      appId: "COLE_SEU_APP_ID"
+      storageBucket: "site-monitor-92756.firebasestorage.app",
+      messagingSenderId: "389291073350",
+      appId: "1:389291073350:web:e4ff5e46a545a44a760f47"
     };
 
-    /* =========================================================
-       2) COLOQUE AQUI SEUS 3 CANAIS .M3U8
-       ========================================================= */
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.database();
+
     const channels = [
       {
         id: 1,
-        name: "Canal 1 - Sportv",
-        logo: "SPORTV",
+        name: "CAZE TV",
+        logo: "CAZETV",
         desc: "Eventos esportivos ao vivo 24h",
-        url: "https://meubrazukaplay.store/live/jansenfas/0800332001/62.m3u8",
-        color: "#ff1f36"
+        url: "https://meubrazukaplay.store/live/jansenfas/0800332001/1144.m3u8",
+        color: "#ff1736"
       },
       {
         id: 2,
-        name: "CAZE TV",
-        logo: "PREMIERE",
+        name: "GLOBO BRASILIA HD",
+        logo: "GLOBO",
         desc: "Futebol e campeonatos",
-        url: "https://meubrazukaplay.store/live/jansenfas/0800332001/1144.m3u8",
+        url: "https://meubrazukaplay.store/live/jansenfas/0800332001/43.m3u8",
         color: "#1677ff"
       },
       {
         id: 3,
-        name: "GLOBO HD",
-        logo: "BAND",
+        name: "SBT HD",
+        logo: "SBT",
         desc: "Entretenimento e jornalismo",
-        url: "https://meubrazukaplay.store/live/jansenfas/0800332001/43.m3u8",
+        url: "http://jutop.top:80/821061323/112030863/127296.m3u8",
         color: "#00e676"
       }
     ];
 
-    let player;
+    const player = videojs('player', {
+      fluid: true,
+      aspectRatio: '16:9',
+      liveui: true,
+      controlBar: {
+        pictureInPictureToggle: true,
+        fullscreenToggle: true
+      }
+    });
+
     let currentChannel = channels[0];
     let uid = null;
     let userRef = null;
-    let heartbeat = null;
-    let startedFirebase = false;
+    let userName = "Visitante";
 
-    const channelList = document.getElementById("channelList");
-    const usersEl = document.getElementById("users");
-    const countEl = document.getElementById("count");
-    const topCountEl = document.getElementById("topCount");
-    const statsOnlineEl = document.getElementById("statsOnline");
-    const nowTitle = document.getElementById("nowTitle");
-    const nowDesc = document.getElementById("nowDesc");
-    const statusText = document.getElementById("statusText");
-    const modal = document.getElementById("nameModal");
-    const nameInput = document.getElementById("nameInput");
-    const enterBtn = document.getElementById("enterBtn");
-    const errorBox = document.getElementById("errorBox");
+    const channelList = document.getElementById('channelList');
+    const usersEl = document.getElementById('users');
+    const topCount = document.getElementById('topCount');
+    const statOnline = document.getElementById('statOnline');
+    const loginModal = document.getElementById('loginModal');
+    const nameInput = document.getElementById('nameInput');
+    const enterBtn = document.getElementById('enterBtn');
+    const errorBox = document.getElementById('errorBox');
 
-    function escapeHtml(value){
-      return String(value || "")
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;")
-        .replaceAll("'", "&#039;");
+    function safeText(value){
+      return String(value || '').replace(/[&<>"]/g, function(char){
+        return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[char]);
+      });
     }
 
     function showError(message){
-      errorBox.style.display = "block";
       errorBox.textContent = message;
-    }
-
-    function getInitial(name){
-      return (name || "V").trim().charAt(0).toUpperCase();
-    }
-
-    function avatarColor(name){
-      const colors = ["#00c853", "#1677ff", "#9c27ff", "#ff8a00", "#00bfa5", "#ff6f91", "#ffd43b", "#ff1f36"];
-      let sum = 0;
-      for(const ch of String(name || "")) sum += ch.charCodeAt(0);
-      return colors[sum % colors.length];
+      errorBox.classList.add('show');
     }
 
     function renderChannels(){
       channelList.innerHTML = channels.map((ch, index) => `
-        <div class="channel ${index === 0 ? "active" : ""}" style="--channel-color:${ch.color}" onclick="setChannel(${index})">
-          <div class="channel-num">${ch.id}</div>
-          <div class="channel-logo">${escapeHtml(ch.logo)}</div>
-          <div class="channel-meta">
-            <h3>${escapeHtml(ch.name)}</h3>
-            <p><span class="small-live">AO VIVO</span>${escapeHtml(ch.desc)}</p>
+        <div class="channel-item ${index === 0 ? 'active' : ''}" style="--accent:${ch.color}" onclick="setChannel(${index})">
+          <div class="num">${ch.id}</div>
+          <div class="ch-logo">${ch.logo}</div>
+          <div>
+            <div class="ch-name">${ch.name}</div>
+            <div class="ch-desc"><span class="tiny-live">AO VIVO</span>${ch.desc}</div>
           </div>
           <div class="play-btn">▶</div>
-          <div class="bars"><i></i><i></i><i></i></div>
+          <div class="bars">▥</div>
         </div>
-      `).join("");
-    }
-
-    function setActiveChannelCard(index){
-      document.querySelectorAll(".channel").forEach((el, i) => {
-        el.classList.toggle("active", i === index);
-      });
+      `).join('');
     }
 
     function setChannel(index){
       currentChannel = channels[index];
-      setActiveChannelCard(index);
-      nowTitle.textContent = currentChannel.name;
-      nowDesc.textContent = currentChannel.desc;
-      statusText.textContent = "Carregando transmissão...";
+
+      document.getElementById('nowTitle').textContent = currentChannel.name;
+      document.getElementById('nowDesc').textContent = currentChannel.desc;
+
+      document.querySelectorAll('.channel-item').forEach((item, i) => {
+        item.classList.toggle('active', i === index);
+      });
 
       player.src({
         src: currentChannel.url,
-        type: "application/x-mpegURL"
+        type: 'application/x-mpegURL'
       });
 
       player.ready(() => {
-        player.play().catch(() => {
-          statusText.textContent = "Clique no play para iniciar";
-        });
+        player.play().catch(() => {});
       });
 
       if(userRef){
         userRef.update({
+          channel: currentChannel.name,
           channelId: currentChannel.id,
-          channelName: currentChannel.name,
           lastSeen: firebase.database.ServerValue.TIMESTAMP
         });
       }
     }
 
-    function updateOnlineCount(total){
-      countEl.textContent = total;
-      topCountEl.textContent = total;
-      statsOnlineEl.textContent = total;
-    }
-
-    function renderOnlineUsers(data){
-      if(!data){
-        usersEl.innerHTML = `<div class="empty">Nenhum usuário online agora.</div>`;
-        updateOnlineCount(0);
-        return;
-      }
-
-      const users = Object.values(data).sort((a, b) => (b.lastSeen || 0) - (a.lastSeen || 0));
-      updateOnlineCount(users.length);
-
-      usersEl.innerHTML = users.map(user => {
-        const safeName = escapeHtml(user.name || "Visitante");
-        const safeChannel = escapeHtml(user.channelName || "Canal 1");
-        const color = avatarColor(user.name);
-        return `
-          <div class="user-row">
-            <div class="avatar" style="background:${color}">${escapeHtml(getInitial(user.name))}</div>
-            <div>
-              <div class="user-name">${safeName}</div>
-              <div class="user-channel"><b>Assistindo:</b> ${safeChannel}</div>
-            </div>
-            <div class="online-label"><span class="dot"></span>online</div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function startFirebasePresence(name){
-      if(startedFirebase) return;
-      startedFirebase = true;
-
-      if(firebaseConfig.apiKey.includes("COLE_")){
-        showError("Você ainda precisa colar a configuração completa do Firebase no código: apiKey, appId e messagingSenderId.");
-        startedFirebase = false;
-        return;
-      }
+    async function enterSystem(){
+      const typedName = nameInput.value.trim();
+      userName = typedName || 'Visitante';
+      enterBtn.disabled = true;
+      enterBtn.textContent = 'ENTRANDO...';
+      errorBox.classList.remove('show');
 
       try{
-        firebase.initializeApp(firebaseConfig);
-      }catch(e){
-        // Se já iniciou, ignora.
-      }
+        const credential = await auth.signInAnonymously();
+        uid = credential.user.uid;
+        userRef = db.ref('presence/' + uid);
 
-      const auth = firebase.auth();
-      const db = firebase.database();
-
-      auth.signInAnonymously()
-        .then(() => {
-          uid = auth.currentUser.uid;
-          userRef = db.ref("presence/" + uid);
-
-          const payload = {
-            name,
-            channelId: currentChannel.id,
-            channelName: currentChannel.name,
-            online: true,
-            joinedAt: firebase.database.ServerValue.TIMESTAMP,
-            lastSeen: firebase.database.ServerValue.TIMESTAMP
-          };
-
-          userRef.set(payload);
-          userRef.onDisconnect().remove();
-
-          heartbeat = setInterval(() => {
-            if(userRef){
-              userRef.update({ lastSeen: firebase.database.ServerValue.TIMESTAMP });
-            }
-          }, 30000);
-
-          db.ref("presence").on("value", snap => {
-            renderOnlineUsers(snap.val());
-          });
-
-          modal.style.display = "none";
-          localStorage.setItem("iptv_user_name", name);
-        })
-        .catch(err => {
-          startedFirebase = false;
-          showError("Erro no login anônimo do Firebase: " + err.message);
+        await userRef.set({
+          name: userName,
+          channel: currentChannel.name,
+          channelId: currentChannel.id,
+          online: true,
+          lastSeen: firebase.database.ServerValue.TIMESTAMP
         });
-    }
 
-    function enterSite(){
-      const typed = nameInput.value.trim();
-      const randomName = "Visitante" + Math.floor(Math.random() * 9999);
-      const name = typed || randomName;
-      startFirebasePresence(name);
-    }
-
-    window.addEventListener("beforeunload", () => {
-      if(userRef){ userRef.remove(); }
-      if(heartbeat){ clearInterval(heartbeat); }
-    });
-
-    document.addEventListener("visibilitychange", () => {
-      if(userRef && document.visibilityState === "visible"){
-        userRef.update({ lastSeen: firebase.database.ServerValue.TIMESTAMP });
+        userRef.onDisconnect().remove();
+        loginModal.classList.add('hidden');
+        setChannel(0);
+      }catch(error){
+        showError('Erro ao conectar no Firebase: ' + error.message);
+        enterBtn.disabled = false;
+        enterBtn.textContent = 'ENTRAR AGORA';
       }
-    });
+    }
 
-    enterBtn.addEventListener("click", enterSite);
-    nameInput.addEventListener("keydown", (e) => {
-      if(e.key === "Enter") enterSite();
-    });
+    function listenPresence(){
+      db.ref('presence').on('value', (snapshot) => {
+        const data = snapshot.val() || {};
+        const users = Object.values(data).filter(Boolean);
+        const count = users.length;
 
-    document.addEventListener("DOMContentLoaded", () => {
-      renderChannels();
-      player = videojs("player", {
-        fluid: true,
-        liveui: true,
-        controls: true,
-        preload: "auto",
-        html5: {
-          vhs: { overrideNative: true }
+        topCount.textContent = count;
+        statOnline.textContent = count;
+
+        if(count === 0){
+          usersEl.innerHTML = '<div style="color:var(--muted);padding:12px 0">Nenhum usuário online agora.</div>';
+          return;
         }
-      });
-      setChannel(0);
 
-      const savedName = localStorage.getItem("iptv_user_name");
-      if(savedName){ nameInput.value = savedName; }
-      setTimeout(() => nameInput.focus(), 200);
+        usersEl.innerHTML = users.map((u) => {
+          const name = safeText(u.name || 'Visitante');
+          const channel = safeText(u.channel || 'Canal');
+          const initial = safeText(name.charAt(0).toUpperCase() || 'V');
+          return `
+            <div class="user-row">
+              <div class="avatar">${initial}</div>
+              <div>
+                <div class="user-name">${name}</div>
+                <div class="user-channel"><strong>Assistindo:</strong> ${channel}</div>
+              </div>
+              <div class="dot" title="online"></div>
+            </div>
+          `;
+        }).join('');
+      }, (error) => {
+        usersEl.innerHTML = '<div style="color:#ffb3bd">Erro ao ler usuários online: ' + safeText(error.message) + '</div>';
+      });
+    }
+
+    renderChannels();
+    listenPresence();
+    setChannel(0);
+
+    enterBtn.addEventListener('click', enterSystem);
+    nameInput.addEventListener('keydown', (event) => {
+      if(event.key === 'Enter') enterSystem();
     });
   </script>
 </body>
